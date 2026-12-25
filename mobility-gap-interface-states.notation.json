@@ -1,0 +1,712 @@
+{
+  "labels": {
+    "cor:random": [
+      "2.8",
+      "6",
+      "theorem.2.8"
+    ],
+    "def:AH": [
+      "2.3",
+      "5",
+      "section*.8"
+    ],
+    "def:G": [
+      "2.1",
+      "3",
+      "theorem.2.1"
+    ],
+    "def:Inv": [
+      "2.3",
+      "5",
+      "section*.9"
+    ],
+    "def:RL": [
+      "2.2",
+      "4",
+      "section*.6"
+    ],
+    "def:classes": [
+      "2.1",
+      "3",
+      "section*.3"
+    ],
+    "def:contour": [
+      "2.2",
+      "3",
+      "section*.5"
+    ],
+    "def:dirac": [
+      "2.3",
+      "5",
+      "section*.7"
+    ],
+    "def:operators": [
+      "2.1",
+      "3",
+      "section*.2"
+    ],
+    "def:ran": [
+      "5.3",
+      "11",
+      "section*.11"
+    ],
+    "def:zone": [
+      "2.1",
+      "3",
+      "section*.4"
+    ],
+    "eq:Phi": [
+      "2.2",
+      "4",
+      "equation.2.2"
+    ],
+    "eq:T": [
+      "2.3",
+      "5",
+      "equation.2.3"
+    ],
+    "eq:eps": [
+      "5.2",
+      "12",
+      "equation.5.2"
+    ],
+    "eq:ftau": [
+      "4.3",
+      "8",
+      "equation.4.3"
+    ],
+    "eq:ktau": [
+      "4.1",
+      "8",
+      "equation.4.1"
+    ],
+    "eq:m0": [
+      "2.4",
+      "5",
+      "equation.2.4"
+    ],
+    "eq:short": [
+      "2.1",
+      "3",
+      "equation.2.1"
+    ],
+    "lem:SS1": [
+      "5.6",
+      "12",
+      "theorem.5.6"
+    ],
+    "lem:anti": [
+      "5.3",
+      "10",
+      "theorem.5.3"
+    ],
+    "lem:comm": [
+      "5.2",
+      "10",
+      "theorem.5.2"
+    ],
+    "lem:decay": [
+      "5.1",
+      "9",
+      "theorem.5.1"
+    ],
+    "lem:fermi": [
+      "4.1",
+      "7",
+      "theorem.4.1"
+    ],
+    "lem:low": [
+      "5.5",
+      "11",
+      "theorem.5.5"
+    ],
+    "sec:centre": [
+      "5.2",
+      "10",
+      "subsection.5.2"
+    ],
+    "sec:comm": [
+      "5.1",
+      "9",
+      "subsection.5.1"
+    ],
+    "sec:compare": [
+      "5.4",
+      "11",
+      "subsection.5.4"
+    ],
+    "sec:fermi": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:gap": [
+      "2.2",
+      "3",
+      "subsection.2.2"
+    ],
+    "sec:low": [
+      "5.3",
+      "11",
+      "subsection.5.3"
+    ],
+    "sec:operators": [
+      "2.1",
+      "3",
+      "subsection.2.1"
+    ],
+    "sec:pairing": [
+      "5",
+      "9",
+      "section.5"
+    ],
+    "sec:pairings": [
+      "2.3",
+      "5",
+      "subsection.2.3"
+    ],
+    "sec:results": [
+      "2.4",
+      "5",
+      "subsection.2.4"
+    ],
+    "sec:setting": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "tab:types": [
+      "1",
+      "5",
+      "table.1"
+    ]
+  },
+  "pdf": "5398cd0e69222fb43d486eb55957d4f8439a3ae7e462fc55468f4530a3cb57fe",
+  "review": {
+    "items": {
+      "64:W@sec:prop": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "64:\\Delta@sec:results": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "64:\\Lambda@sec:results": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "64:\\R@sec:centre": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "64:\\R^d@sec:centre": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "64:\\psi@sec:fermi": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "64:a@sec:centre": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "64:v@sec:compare": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "65:\\Inv": {
+        "reason": "operator name of the strong invariant listed in this row",
+        "row": 19
+      },
+      "66:F_I@sec:compare": {
+        "reason": "spectral projection entering the pairing operators of this row",
+        "row": 31
+      },
+      "66:\\gamma_1@sec:pairings": {
+        "reason": "generator used to build the pairing operator of this row",
+        "row": 18
+      },
+      "66:\\tau_0@sec:fermi": {
+        "reason": "cut-off height of this row or a power of it",
+        "row": 24
+      },
+      "70:A_c": {
+        "reason": "compression by the half-line projection of this row",
+        "row": 28
+      },
+      "70:A_k": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:C": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:C_M": {
+        "reason": "a short-range operator of this row, another index of it, or its constant",
+        "row": 4
+      },
+      "70:C_c^\\infty": {
+        "reason": "the cut-off of this row, its Fourier transform, class or support",
+        "row": 26
+      },
+      "70:C_m": {
+        "reason": "a short-range operator of this row, another index of it, or its constant",
+        "row": 4
+      },
+      "70:C_p": {
+        "reason": "power of the length of this row, or the exponent and constant of such a bound",
+        "row": 23
+      },
+      "70:C_q": {
+        "reason": "power of the length of this row, or the exponent and constant of such a bound",
+        "row": 23
+      },
+      "70:C_x": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:E_{c'}": {
+        "reason": "compression by the half-line projection of this row",
+        "row": 28
+      },
+      "70:F_i": {
+        "reason": "one of the Hamiltonians of this row, its projection or propagator",
+        "row": 6
+      },
+      "70:H'": {
+        "reason": "a short-range operator of this row, another index of it, or its constant",
+        "row": 4
+      },
+      "70:H_j": {
+        "reason": "a short-range operator of this row, another index of it, or its constant",
+        "row": 4
+      },
+      "70:L^\\alpha": {
+        "reason": "power of the length of this row, or the exponent and constant of such a bound",
+        "row": 23
+      },
+      "70:L^\\nu": {
+        "reason": "power or exponent entering the bounds with the exponents of this row",
+        "row": 14
+      },
+      "70:L^{-a}": {
+        "reason": "power of the length of this row, or the exponent and constant of such a bound",
+        "row": 23
+      },
+      "70:L^{-p}": {
+        "reason": "power of the length of this row, or the exponent and constant of such a bound",
+        "row": 23
+      },
+      "70:L^{-q}": {
+        "reason": "power of the length of this row, or the exponent and constant of such a bound",
+        "row": 23
+      },
+      "70:M": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:O": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:R_n": {
+        "reason": "members of the regions and ball centres listed in this row",
+        "row": 7
+      },
+      "70:T": {
+        "reason": "pairing operator of this row",
+        "row": 18
+      },
+      "70:W^M": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:W^{-(M-1)}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:W^{M-1}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:X": {
+        "reason": "site vector or indicator operator built as in this row",
+        "row": 3
+      },
+      "70:\\C": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\C^2": {
+        "reason": "lattice or fibre space with the dimension of this row",
+        "row": 1
+      },
+      "70:\\C^N": {
+        "reason": "lattice or fibre space with the dimension of this row",
+        "row": 1
+      },
+      "70:\\C^{n_d}": {
+        "reason": "Clifford generator, its space or another centre of this row",
+        "row": 15
+      },
+      "70:\\Ind_\\sigma": {
+        "reason": "the invariant of this row at another centre or in a symmetry class, or its value group",
+        "row": 19
+      },
+      "70:\\Inv_{c'}": {
+        "reason": "the invariant of this row at another centre or in a symmetry class, or its value group",
+        "row": 19
+      },
+      "70:\\Inv_{c_n}": {
+        "reason": "the invariant of this row at another centre or in a symmetry class, or its value group",
+        "row": 19
+      },
+      "70:\\Omega_1": {
+        "reason": "members of the regions and ball centres listed in this row",
+        "row": 7
+      },
+      "70:\\Omega_1^\\circ": {
+        "reason": "one of the two interiors of this row",
+        "row": 8
+      },
+      "70:\\Omega_2": {
+        "reason": "members of the regions and ball centres listed in this row",
+        "row": 7
+      },
+      "70:\\Omega_2^\\circ": {
+        "reason": "one of the two interiors of this row",
+        "row": 8
+      },
+      "70:\\Theta^{-1}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\Z": {
+        "reason": "the invariant of this row at another centre or in a symmetry class, or its value group",
+        "row": 19
+      },
+      "70:\\Z^d": {
+        "reason": "lattice or fibre space with the dimension of this row",
+        "row": 1
+      },
+      "70:\\Z_2": {
+        "reason": "the invariant of this row at another centre or in a symmetry class, or its value group",
+        "row": 19
+      },
+      "70:\\abs": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\bignorm": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\chi": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\chi_{B(c,2r)}": {
+        "reason": "site vector or indicator operator built as in this row",
+        "row": 3
+      },
+      "70:\\chi_{B(c,r)}": {
+        "reason": "site vector or indicator operator built as in this row",
+        "row": 3
+      },
+      "70:\\delta": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\delta_y": {
+        "reason": "site vector or indicator operator built as in this row",
+        "row": 3
+      },
+      "70:\\eta": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\gamma": {
+        "reason": "Clifford generator, its space or another centre of this row",
+        "row": 15
+      },
+      "70:\\hatg": {
+        "reason": "the cut-off of this row, its Fourier transform, class or support",
+        "row": 26
+      },
+      "70:\\ip": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\lambda": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\lambda^{-1/2}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\mu": {
+        "reason": "power or exponent entering the bounds with the exponents of this row",
+        "row": 14
+      },
+      "70:\\norm": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\omega": {
+        "reason": "one realisation of the random families of this row",
+        "row": 22
+      },
+      "70:\\one_{(-\\infty,E)}": {
+        "reason": "spectral projection or indicator around the energy of this row",
+        "row": 9
+      },
+      "70:\\one_{[-t,t]}": {
+        "reason": "spectral projection or indicator around the energy of this row",
+        "row": 9
+      },
+      "70:\\one_{[0,1/2]}": {
+        "reason": "the low spectral subspace of this row or the inverse on it",
+        "row": 30
+      },
+      "70:\\one_{[0,t]}": {
+        "reason": "quantity of the counting argument listed in this row",
+        "row": 32
+      },
+      "70:\\one_{[E-t,E+t]}": {
+        "reason": "spectral projection or indicator around the energy of this row",
+        "row": 9
+      },
+      "70:\\operatorname{Spec}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\operatorname{supp}": {
+        "reason": "the cut-off of this row, its Fourier transform, class or support",
+        "row": 26
+      },
+      "70:\\pi": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\tau^2": {
+        "reason": "cut-off height of this row or a power of it",
+        "row": 24
+      },
+      "70:\\tau^{-1}": {
+        "reason": "cut-off height of this row or a power of it",
+        "row": 24
+      },
+      "70:\\theta": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\xi": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:b^{-1}": {
+        "reason": "the low spectral subspace of this row or the inverse on it",
+        "row": 30
+      },
+      "70:c'": {
+        "reason": "Clifford generator, its space or another centre of this row",
+        "row": 15
+      },
+      "70:c^\\alpha": {
+        "reason": "power of the centre or radius of this row",
+        "row": 31
+      },
+      "70:c^\\beta": {
+        "reason": "power of the centre or radius of this row",
+        "row": 31
+      },
+      "70:c^{-p}": {
+        "reason": "power of the centre or radius of this row",
+        "row": 31
+      },
+      "70:c^{d\\beta/(1-\\beta)}": {
+        "reason": "power of the centre or radius of this row",
+        "row": 31
+      },
+      "70:c_n'": {
+        "reason": "members of the regions and ball centres listed in this row",
+        "row": 7
+      },
+      "70:e^{-\\absx^2}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:e^{-\\absx}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:e^{\\pmirH_i}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:e^{itH_I}": {
+        "reason": "one of the Hamiltonians of this row, its projection or propagator",
+        "row": 6
+      },
+      "70:e^{itH_i}": {
+        "reason": "one of the Hamiltonians of this row, its projection or propagator",
+        "row": 6
+      },
+      "70:e^{itH}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:f": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:h^{(1)}_\\omega": {
+        "reason": "one realisation of the random families of this row",
+        "row": 22
+      },
+      "70:h^{(2)}_\\omega": {
+        "reason": "one realisation of the random families of this row",
+        "row": 22
+      },
+      "70:h^{(I)}_\\omega": {
+        "reason": "one realisation of the random families of this row",
+        "row": 22
+      },
+      "70:h_\\omega": {
+        "reason": "a short-range operator of this row, another index of it, or its constant",
+        "row": 4
+      },
+      "70:i": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:k": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:m'": {
+        "reason": "power or exponent entering the bounds with the exponents of this row",
+        "row": 14
+      },
+      "70:p": {
+        "reason": "power of the length of this row, or the exponent and constant of such a bound",
+        "row": 23
+      },
+      "70:q": {
+        "reason": "power of the length of this row, or the exponent and constant of such a bound",
+        "row": 23
+      },
+      "70:r^{\\beta-1}": {
+        "reason": "power of the centre or radius of this row",
+        "row": 31
+      },
+      "70:r_0": {
+        "reason": "power of the centre or radius of this row",
+        "row": 31
+      },
+      "70:t^\\kappa": {
+        "reason": "power or exponent entering the bounds with the exponents of this row",
+        "row": 14
+      },
+      "70:target-row-15@def:dirac": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 15
+      },
+      "70:target-row-20@tab:types": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 20
+      },
+      "70:target-row-22@cor:random": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 22
+      },
+      "70:target-row-23@lem:fermi": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 23
+      },
+      "70:target-row-24@eq:ktau": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 24
+      },
+      "70:target-row-26@lem:fermi": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 26
+      },
+      "70:target-row-29@lem:comm": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 29
+      },
+      "70:target-row-30@lem:low": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 30
+      },
+      "70:target-row-31@lem:SS1": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 31
+      },
+      "70:target-row-32@eq:eps": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 32
+      },
+      "70:target-row-33@def:ran": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 33
+      },
+      "70:target-row-4@eq:short": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 4
+      },
+      "70:target-row-6@def:G": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 6
+      },
+      "70:target-row-7@def:G": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 7
+      },
+      "70:target-row-9@def:contour": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 9
+      },
+      "70:u^\\nu": {
+        "reason": "power of the weight of this row",
+        "row": 11
+      },
+      "70:u_r": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:u_t": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:v'": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:x^\\alpha": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:x^\\nu": {
+        "reason": "power of the weight of this row",
+        "row": 11
+      },
+      "70:x_n": {
+        "reason": "members of the regions and ball centres listed in this row",
+        "row": 7
+      },
+      "70:y^\\beta": {
+        "reason": "power of the weight of this row",
+        "row": 11
+      }
+    },
+    "source": "d2ce7d8f58db604e711c0dd04af0ee96a8f46ebb5e0a707da38531f6904175aa"
+  },
+  "source": "d2ce7d8f58db604e711c0dd04af0ee96a8f46ebb5e0a707da38531f6904175aa",
+  "version": "1.0"
+}

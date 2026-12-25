@@ -1,0 +1,772 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={Interface states between mobility-gapped insulators with different strong invariants},
+  pdfauthor={Yitzchak Shmalo}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\jb}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bignorm}[1]{\bigl\lVert #1\bigr\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\numberwithin{equation}{section}
+\pagestyle{plain}
+
+\title[]{Interface states between mobility-gapped insulators\\ with different strong invariants}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{82B44, 47A53, 47B80, 81Q10}
+\keywords{Topological insulators, mobility gap, interface states, index pairing, Altland--Zirnbauer classes, localisation}
+
+\begin{document}
+
+\begin{abstract}
+Take two short-range Hamiltonians on $\Z^d$ of the same Altland--Zirnbauer class, each with a mobility gap at an energy $E$, and an interface Hamiltonian which agrees with each of them on balls of polynomially growing radius. We prove that if the strong topological invariants of the two bulk Hamiltonians differ, then the Fermi projection of the interface Hamiltonian at $E$ cannot obey an off-diagonal decay bound of high polynomial order with a polynomial weight. The statement is deterministic, allows interfaces of general shape in every dimension, and locates the failure of the bound at the region separating the two bulks. For random families on $\Z^d$ it recovers Stoiber's theorem that such an interface has no mobility gap. The proof compares index pairings at centres lying deep inside each bulk region. Absolutely continuous spectrum is not addressed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Gapped Hamiltonians are sorted into the ten Altland--Zirnbauer classes by their symmetries \cite{AltlandZirnbauer}, and their strong invariants are organised in the periodic table of topological insulators and superconductors \cite{SchnyderRyuFurusakiLudwig,Kitaev}. On a lattice these invariants are index pairings of the Fermi projection, or of the Fermi unitary, with a Dirac operator \cite{ProdanSchulzBaldes,GrossmannSchulzBaldes,KatsuraKoma}. Where two materials with different invariants meet, one expects states near the Fermi energy that live along the interface and conduct. When the two bulks have a spectral gap this has been proved in many forms, beginning with the edge currents of the quantum Hall effect \cite{KellendonkRichterSchulzBaldes}; see \cite{ProdanSchulzBaldes} and the references there.
+
+Strong disorder closes the spectral gap. The invariants survive when the gap is replaced by a \emph{mobility gap}, an energy region in which the spectrum may be dense but the states are localised, as was first understood for the Hall conductance through non-commutative geometry \cite{BellissardVanElstSchulzBaldes,AizenmanGraf} and later for the higher Chern numbers \cite{ProdanLeungBellissard,ProdanSchulzBaldesChiral}. Localisation itself is commonly established by the fractional moment method of Aizenman and Molchanov \cite{AizenmanMolchanov}. Whether the interface states persist is then a different question, since the bulk itself has spectrum at the Fermi energy and one must show that the interface spectrum is of another nature. In two dimensions, for integer invariants and a half-plane, Becker and Yang \cite{BeckerYang} obtain absolutely continuous edge spectrum from a mobility gap under localisation and boundary assumptions, and earlier bulk--boundary correspondences in a mobility gap concern the quantum Hall effect \cite{ElgartGrafSchenker} and chiral chains \cite{GrafShapiro}. For all classes and dimensions, Stoiber \cite{Stoiber} proved the following with the spectral localiser. Here $h$ is a random family of Hamiltonians on a uniformly discrete set, and a \emph{mobility gap} in an interval $\Delta$ is the fractional moment condition \cite[Definition~1.1]{Stoiber}: there is $s\in(0,1)$ such that for every $k$ and every small $\delta>0$
+\begin{equation}\label{eq:stoiber-def}
+  \sup_{x,y}\jb{x-y}^k\int\bignorm{\ip{x}{(h_\omega-\eta)^{-1}y}}^s\,d\PP(\omega)<A_k(\delta)
+\end{equation}
+for all $\eta\in\C\setminus\R$ with $\dist(\eta,\operatorname{Spec}(h)\setminus\Delta)>\delta$. In his notation \cite[Theorem~1.2]{Stoiber}:
+
+\begin{quote}
+Let $h^{(I)}=(h^{(I)}_\omega)_{\omega\in\Omega}$ be a random family of Hamiltonians representing an interface between two mobility-gapped Hamiltonians $h^{(1)}=(h^{(1)}_\omega)$ and $h^{(2)}=(h^{(2)}_\omega)$. If the three Hamiltonians are of the same Altland--Zirnbauer symmetry type $\sigma$ and almost surely none of them has $0$ as an eigenvalue then $\PP(\Ind_\sigma(F^{(1)}_\omega)\neq\Ind_\sigma(F^{(2)}_\omega))>0$ implies that $h^{(I)}$ does not have a mobility gap in any interval around $0$.
+\end{quote}
+
+Stoiber also states what lies beyond the method \cite[Section~7]{Stoiber}: ``It is commonly believed that such interface states are localized to the interface region but must propagate along it in some parallel directions. If the interface region is infinitely extended this presumably coincides with the occurrence of absolutely continuous spectrum inside the bulk gap. Proving the latter for all dimensions and symmetry classes seems out of reach at this point, however, what is more accessible is to show via contradiction that the fractional moments bound of Definition 1.1 cannot hold.''
+
+For a half-space with a disordered boundary layer and bulk spectral gap, Prodan and Schulz-Baldes prove for the complex classes that a fractional moment bound of Aizenman--Molchanov type cannot hold at the relevant energy when the bulk invariant is nonzero, no matter how thick the disordered layer is \cite[Theorem~6.6.3]{ProdanSchulzBaldes}.
+
+Here the hypotheses on the three operators are deterministic, and the property excluded for the interface is weaker than localisation in any of the usual senses. Roughly, Theorem~\ref{thm:main} states that if $H_1$ and $H_2$ have a mobility gap at $E$ (in the sense of Section~\ref{sec:setting}), $H_I$ interpolates between them (Figure~\ref{fig:interface}), and the Fermi projection $F(H_I)=\one_{(-\infty,E)}(H_I)$ obeys
+\[
+  \norm{F(H_I)(x,y)}\le C\jb{x-y}^{-m}\jb{x}^{\nu'}
+\]
+for some $m$ large enough in terms of $\nu'$, then the invariants of $H_I$, $H_1$ and $H_2$ all coincide. Consequently different bulk invariants force $F(H_I)$ to be spread out, and this happens along the interface zone (Corollary~\ref{cor:zone}). We also record the consequence for spectrally gapped bulks (Corollary~\ref{cor:gapped}), a statement at almost every energy of a mobility-gap interval (Corollary~\ref{cor:ae}), and the random case (Corollary~\ref{cor:random}). We are not aware of an earlier deterministic statement of this kind covering all classes and dimensions. Absolutely continuous spectrum of the interface remains open in general; see Section~\ref{sec:open}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \begin{scope}
+    \clip (-5.2,-3) rectangle (5.2,3);
+    \fill[black!9] (-5.2,3) -- (-5.2,0.2) .. controls (-3,0.9) and (-1.5,-0.7) .. (0,0) .. controls (1.5,0.7) and (3,-0.9) .. (5.2,-0.2) -- (5.2,3) -- cycle;
+    \fill[black!12] (-5.2,-3) -- (-5.2,0.2) .. controls (-3,0.9) and (-1.5,-0.7) .. (0,0) .. controls (1.5,0.7) and (3,-0.9) .. (5.2,-0.2) -- (5.2,-3) -- cycle;
+    \draw[line width=5pt,black!34] (-5.2,0.2) .. controls (-3,0.9) and (-1.5,-0.7) .. (0,0) .. controls (1.5,0.7) and (3,-0.9) .. (5.2,-0.2);
+    \foreach \x/\y/\r in {-0.9/1.05/0.35, -2.3/1.6/0.6, -4.1/1.9/0.85}
+      {\draw[black,thick,fill=white,fill opacity=0.6] (\x,\y) circle (\r); \fill (\x,\y) circle (1.3pt);}
+    \foreach \x/\y/\r in {0.9/-1.05/0.35, 2.3/-1.6/0.6, 4.1/-1.9/0.85}
+      {\draw[black!55,thick,fill=white,fill opacity=0.6] (\x,\y) circle (\r); \fill (\x,\y) circle (1.3pt);}
+  \end{scope}
+  \draw (-5.2,-3) rectangle (5.2,3);
+  \node at (2.6,2.3) {$H_I=H_1$ here};
+  \node at (-2.6,-2.3) {$H_I=H_2$ here};
+  \node at (1.9,0.65) {interface};
+  \node[below] at (-4.1,1.9) {$c_n$};
+  \node[above] at (4.1,-1.9) {$c_n'$};
+\end{tikzpicture}
+\caption{The interface Hamiltonian agrees, up to rapidly decaying errors, with $H_1$ on one region and with $H_2$ on another. Each region contains balls of polynomially growing radius; the index of $H_I$ is compared with that of $H_1$ at the centres $c_n$ and with that of $H_2$ at the centres $c_n'$.}
+\label{fig:interface}
+\end{figure}
+
+For random continuum operators in the region of complete localisation, estimates for the difference of spectral projections of an operator and of a local perturbation of it are obtained in \cite{DietleinGebertMueller}, and the constancy of the Hall conductance under localisation, and hence the existence of delocalised states between two different values, is the subject of \cite{GerminetKleinSchenker}.
+
+\subsection*{The idea} The pairing that defines an invariant uses a Dirac operator centred at a point $c$ between lattice sites, and the invariant of $H_I$ does not depend on $c$ in the way that matters (Section~\ref{sec:centre}). Choose $c$ deep inside the region where $H_I=H_1$. The low singular vectors of the pairing operator are concentrated in a ball around $c$ whose radius is small compared with the distance to the interface. Inside that ball the Fermi projections of $H_I$ and $H_1$ are close (Section~\ref{sec:fermi}), so the pairing operators of $H_I$ and of $H_1$ have the same number of small singular values and hence the same index (Section~\ref{sec:pairing}). The same is true with $H_2$ at a centre deep inside the other region.
+
+\section{Setting and statements}\label{sec:setting}
+
+\subsection{Operators, classes and geometry}\label{sec:operators}
+\phantomsection\label{def:operators}We work on $\ell^2(\Z^d;\C^N)$. For $x\in\R^d$ put $\jb{x}=1+\abs{x}$, and let $B(x,r)=\{y\in\R^d:\abs{y-x}<r\}$. For an operator $A$ we write $A(x,y)$ for its $N\times N$ matrix elements, $A\delta_x$ for the operator $v\mapsto A(\delta_x\otimes v)$ from $\C^N$ to $\ell^2$, and $\chi_X$ for multiplication by the indicator of $X$. A \emph{Hamiltonian} is a bounded self-adjoint operator $H$ which is \emph{short range}: for every $k$ there is $C_k$ with
+\begin{equation}\label{eq:short}
+  \norm{H(x,y)}\le C_k\jb{x-y}^{-k}.
+\end{equation}
+We fix $K$ with $\norm H\le K$ for all Hamiltonians considered, and $\abs E<K$.
+
+\phantomsection\label{def:classes}An Altland--Zirnbauer class $\sigma$ prescribes which of a time-reversal symmetry $\Theta$ (antiunitary, $\Theta H\Theta^{-1}=H$), a particle--hole symmetry $\Xi$ (antiunitary, $\Xi H\Xi^{-1}=-H$) and a chiral symmetry $J$ (unitary, $JHJ^{-1}=-H$) are present. These act on the fibre $\C^N$ only, and we use them in the standard form of \cite[Definition~2.5]{Stoiber}, \cite{GrossmannSchulzBaldes}. We call $\Xi$ and $J$ \emph{spectral symmetries}. In a class with a spectral symmetry we always take $E=0$, and we assume that $0$ is not an eigenvalue of the operator under study.
+
+\begin{definition}[Geometry]\label{def:G}
+Let $H_1,H_2,H_I$ be Hamiltonians and $\alpha\in(0,1)$. We say that $H_I$ is an \emph{interface} of $H_1$ and $H_2$ if there are sets $\Omega_1,\Omega_2\subset\Z^d$ such that, for $i=1,2$,
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\norm{(H_I-H_i)\delta_y}\le C_k\jb{y}^{-k}$ for all $y\in\Omega_i$ and all $k$;
+\item there are $c_n\in\Z^d+(\tfrac12,\dots,\tfrac12)$ with $\abs{c_n}\to\infty$ and $B(c_n,\jb{c_n}^\alpha)\cap\Z^d\subset\Omega_i$.
+\end{enumerate}
+\end{definition}
+
+\phantomsection\label{def:zone}We set $\Omega_i^{\circ}=\{x\in\Z^d: B(x,\jb{x}^\alpha/2)\cap\Z^d\subset\Omega_i\}$ and call
+\[
+  Z=\Z^d\setminus(\Omega_1^\circ\cup\Omega_2^\circ)
+\]
+the \emph{interface zone}. For two half-spaces separated by a strip, $Z$ is a neighbourhood of the hyperplane whose width grows like $\jb{x}^\alpha$; see Figure~\ref{fig:zone}. The sets $\Omega_i$ should be taken as large as possible: if only the balls of \textup{(ii)} are used, then $Z$ is most of the lattice.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \begin{scope}
+    \clip (-6,-2.6) rectangle (6,2.6);
+    \fill[black!9] (-6,0) rectangle (6,2.6);
+    \fill[black!12] (-6,-2.6) rectangle (6,0);
+    \fill[black!30] plot[domain=-6:6,samples=100] (\x,{0.25+0.45*sqrt(abs(\x))}) -- plot[domain=6:-6,samples=100] (\x,{-0.25-0.45*sqrt(abs(\x))}) -- cycle;
+  \end{scope}
+  \draw[dashed] (-6,0) -- (6,0);
+  \draw (-6,-2.6) rectangle (6,2.6);
+  \draw[thick,black] (1.6,1.75) circle (0.55);
+  \fill (1.6,1.75) circle (1.5pt) node[right] {$x$};
+  \node at (-3,2.0) {$\Omega_1^{\circ}$};
+  \node at (-3,-2.0) {$\Omega_2^{\circ}$};
+  \node at (-4.4,0.35) {$Z$};
+  \node[anchor=west] at (2.2,1.75) {radius $\jb{x}^\alpha/2$};
+\end{tikzpicture}
+\caption{Two half-planes: here $\Omega_1$ and $\Omega_2$ lie on either side of the dashed line, and a point belongs to $\Omega_i^\circ$ when the ball of radius $\jb{x}^\alpha/2$ around it stays inside $\Omega_i$. The remaining zone $Z$ widens sublinearly.}
+\label{fig:zone}
+\end{figure}
+
+\subsection{Mobility gap}\label{sec:gap}
+Let $G(z)=(z-H)^{-1}$ and $F(H)=\one_{(-\infty,E)}(H)$. \phantomsection\label{def:contour}Let $\Gamma$ be the positively oriented boundary of the rectangle $\{-K-1\le\Re z\le E,\ \abs{\Im z}\le1\}$; it crosses the real axis at $E$. For $s\in(0,1)$ put $w(z)=\abs{\Im z}^{s-1}$ and
+\begin{equation}\label{eq:Phi}
+  \Phi_x(y)=\int_\Gamma\norm{G(y,x;z)}^s\,w(z)\,\abs{dz}.
+\end{equation}
+
+\begin{definition}\label{def:R}
+\phantomsection\label{def:RL}$H$ satisfies \textup{(R)} at $E$ if there are $s\in(0,1)$ and $\nu\ge0$ such that for every $m$
+\[
+  \sum_{y}\jb{x-y}^m\,\Phi_x(y)\le C_m\jb x^{\nu}\qquad(x\in\Z^d).
+\]
+It satisfies \textup{(L)} at $E$ if there are $\rho\in(0,\tfrac14]$ and $\nu\ge0$ such that for every $m$, every $x,y$ and every Borel function $f$ with $\abs f\le1$ supported in $I_\rho=[E-2\rho,E+2\rho]$,
+\[
+  \norm{f(H)(x,y)}\le C_m\jb{x-y}^{-m}\jb x^{\nu}.
+\]
+It satisfies \textup{(S)} at $E$ if there are $\kappa\in(0,1]$ and $\nu\ge0$ such that
+\[
+  \bignorm{\one_{[E-t,E+t]}(H)\,\delta_x}^2\le C\,t^{\kappa}\jb x^{\nu}\qquad(0<t\le1,\ x\in\Z^d).
+\]
+We say that $H$ has a \emph{mobility gap at $E$} if it satisfies \textup{(S)} and one of \textup{(R)}, \textup{(L)}.
+\end{definition}
+
+The function $\Phi_x$ is the deterministic counterpart of a fractional moment, \textup{(L)} is a form of dynamical localisation with a polynomially growing constant, and \textup{(S)} asks that the local density of states be H\"older at $E$. Condition \textup{(S)} implies that $E$ is not an eigenvalue of $H$, and it costs nothing at typical energies.
+
+\begin{lemma}\label{lem:Sfree}
+Let $H$ be a bounded self-adjoint operator on $\ell^2(\Z^d;\C^N)$, $\kappa<1$ and $\nu>d$. Then \textup{(S)} holds with these $\kappa,\nu$ for Lebesgue almost every $E$.
+\end{lemma}
+\begin{proof}
+For each $x$, Fubini gives $\int_\R\norm{\one_{[E-t,E+t]}(H)\delta_x}^2\,dE\le2Nt$, the trace over $\C^N$ of the spectral measure being at most $N$. By Markov's inequality the set of $E$ with $\norm{\one_{[E-t,E+t]}(H)\delta_x}^2>t^\kappa\jb x^\nu$ has measure at most $2N t^{1-\kappa}\jb x^{-\nu}$. These measures are summable over $x\in\Z^d$ and $t=2^{-k}$, $k\ge0$. By the Borel--Cantelli lemma, for almost every $E$ only finitely many pairs $(x,t)$ violate the inequality, and these are absorbed into the constant. Monotonicity in $t$ covers the values between dyadic ones.
+\end{proof}
+
+\subsection{Index pairings}\label{sec:pairings}
+\phantomsection\label{def:dirac}Let $\gamma_1,\dots,\gamma_d$ be an irreducible representation of the Clifford algebra on $\C^{n_d}$, let $c\in\R^d\setminus\Z^d$ and put $u_c(y)=(y-c)/\abs{y-c}$. For odd $d$ let $P_c$ be multiplication by $\tfrac12(1+\gamma\cdot u_c(y))$. For even $d$ the chirality splits $\C^{n_d}$ into two halves in which $\gamma\cdot u$ is off-diagonal with a unitary entry $g(u)$, linear in $u$, for $\abs u=1$; let $G_c$ be multiplication by $g(u_c(y))$. We write $M_c$ for $P_c$ (odd $d$) or $G_c$ (even $d$). The Hamiltonians act on the added Clifford factor as the identity.
+
+\phantomsection\label{def:AH}Define $A(H)$ as follows: $A(H)=F(H)$ if $d$ is even; if $d$ is odd and $\sigma$ has a chiral symmetry, then $\sgn H=1-2F(H)$ anticommutes with $J$, and $A(H)=U$ is the block of $\sgn H$ from one eigenspace of $J$ to the other, a unitary; if $d$ is odd and there is no chiral symmetry, $A(H)=1-2F(H)$. The \emph{pairing operator} is
+\begin{equation}\label{eq:T}
+  T_c(H)=PVP+1-P,\qquad (P,V)=\begin{cases}(F(H),\,G_c)& d\text{ even},\\ (P_c,\,A(H))& d\text{ odd}.\end{cases}
+\end{equation}
+These are the pairings of \cite[Section~2]{Stoiber} and \cite{GrossmannSchulzBaldes}. According to $\sigma$ and $d$ the strong invariant takes values in $\Z$, $2\Z$, $\Z_2$, or vanishes (Table~\ref{tab:types}). \phantomsection\label{def:Inv}We set $\Inv_c(H)=\Ind T_c(H)$ in the first two cases, $\Inv_c(H)=\dim\ker T_c(H)\bmod 2$ in the $\Z_2$ cases (which we call \emph{parity} cases), and $\Inv_c(H)=0$ otherwise.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$(j-d)\bmod 8$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\
+\midrule
+type of $\Inv_c$ & $\Z$ & $\Z_2$ & $\Z_2$ & $0$ & $2\Z$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{The eight real classes, numbered $j=0,\dots,7$ in the order AI, BDI, D, DIII, AII, CII, C, CI. In the complex classes the invariant is in $\Z$ for class A in even $d$ and for class AIII in odd $d$, and vanishes otherwise.}
+\label{tab:types}
+\end{table}
+
+\phantomsection\label{def:K}In the parity cases we use the following property of the pairings, which is the source of the homotopy invariance of $\Z_2$ indices \cite{SchulzBaldesZ2,GrossmannSchulzBaldes}: \emph{every eigenvalue of $T_c(H)^*T_c(H)$ in $(0,\tfrac12]$ has even multiplicity.} It follows from the symmetry relations of $H$ and of the Clifford representation; see \cite[Section~2 and Theorem~2]{GrossmannSchulzBaldes}. For $d=1$ we prove it below (Lemma~\ref{lem:anti}); for $d\ge2$ we take it from there.
+
+\subsection{Statements}\label{sec:results}
+\begin{theorem}\label{thm:main}
+Let $H_I$ be an interface of $H_1$ and $H_2$ with exponent $\alpha$, all of class $\sigma$, and let $H_1$, $H_2$ have a mobility gap at $E$. Suppose there are $\nu'\ge0$, $C$, and
+\begin{equation}\label{eq:m0}
+  m>m_0(\nu')=\max\Bigl\{d+2,\ \frac{4(d+1)(d+2)\nu'}{\alpha}\Bigr\}
+\end{equation}
+such that
+\begin{equation}\label{eq:LI}
+  \norm{F(H_I)(x,y)}\le C\jb{x-y}^{-m}\jb x^{\nu'}\qquad(x,y\in\Z^d).
+\end{equation}
+Then for every $c\in\R^d\setminus\Z^d$ the operator $T_c(H_I)$ is Fredholm and
+\[
+  \Inv_c(H_1)=\Inv_c(H_I)=\Inv_c(H_2).
+\]
+\end{theorem}
+
+So if $\Inv_c(H_1)\neq\Inv_c(H_2)$ then \eqref{eq:LI} fails for every $C$ and every $m>m_0(\nu')$. No assumption beyond short range is made on $H_I$ where it differs from the bulks.
+
+\begin{corollary}[Interface zone]\label{cor:zone}
+Let $H_1,H_2,H_I$ be as in Theorem~\ref{thm:main}, with $\Inv_c(H_1)\ne\Inv_c(H_2)$. Let $\nu$ be an exponent for which the conditions of Definition~\ref{def:R} hold for $H_1$ and $H_2$, let $\nu^*\ge\nu$ and $m>m_0(\nu^*)+\nu^*$. Then there is no $C$ with
+\[
+  \norm{F(H_I)(x,y)}\le C\jb{x-y}^{-m}\jb x^{\nu^*}\quad\text{for all }x\in Z,\ y\in\Z^d.
+\]
+\end{corollary}
+
+\begin{corollary}[Gapped bulks]\label{cor:gapped}
+Suppose that $H_1$ and $H_2$ have no spectrum in an open interval $(a,b)\ni E$ and that $H_I$ is an interface of them with $\Inv_c(H_1)\ne\Inv_c(H_2)$. Then $E\in\operatorname{Spec}(H_I)$. In the classes without a spectral symmetry, $(a,b)\subset\operatorname{Spec}(H_I)$.
+\end{corollary}
+
+For $d=2$ and class AII, Drouot, Shapiro and Zhu \cite{DrouotShapiroZhuZ2} prove that the interface spectrum fills the bulk gap when the two regions merely contain arbitrarily large balls.
+
+\begin{corollary}[Almost every energy]\label{cor:ae}
+Let $\sigma$ be one of the classes A, AI, AII, let $\Delta$ be an interval, and let $H_I$ be an interface of $H_1$ and $H_2$. Suppose that for almost every $E\in\Delta$ each $H_i$ satisfies \textup{(R)} or \textup{(L)} at $E$, and that $\Inv_c(H_1)\ne\Inv_c(H_2)$ at $E$. Then for almost every $E\in\Delta$ the bound \eqref{eq:LI} fails for all $\nu'$, $C$ and $m>m_0(\nu')$.
+\end{corollary}
+
+\begin{corollary}[Random families]\label{cor:random}
+Let $h^{(1)},h^{(2)},h^{(I)}$ be random families of Hamiltonians on $\Z^d$ of class $\sigma$, with nonrandom constants in \eqref{eq:short} and $\norm{h_\omega}\le K$, such that almost surely $h^{(I)}_\omega$ is an interface of $h^{(1)}_\omega$, $h^{(2)}_\omega$ and $0$ is not an eigenvalue of any of them. Suppose $h^{(1)},h^{(2)}$ have a mobility gap \eqref{eq:stoiber-def} in an interval around $0$. If $\PP\bigl(\Inv_c(h^{(1)}_\omega)\ne\Inv_c(h^{(2)}_\omega)\bigr)>0$ at $E=0$, then $h^{(I)}$ does not satisfy \eqref{eq:stoiber-def} in any interval around $0$.
+\end{corollary}
+
+Under the interface conditions of \cite[Lemma~7.1 and Definition~7.1]{Stoiber} with $L=\Z^d$, Definition~\ref{def:G} holds. There the difference of $h^{(I)}$ and a bulk operator decays rapidly in the distance to a set $\Lambda$, and there are balls $B(x_n,R_n)$ disjoint from $\Lambda$ with $\abs{x_n}\to\infty$, $\dist(x_n,\Lambda)>2R_n$ and $R_n>\abs{x_n}^{\xi}$, $\xi\in(0,1)$. Taking $\Omega_i$ to be the union of the balls $B(x_n,R_n/2)$ belonging to the $i$-th bulk and $\alpha=\xi/2$ gives \textup{(i)} and \textup{(ii)}, with $c_n$ the point of $\Z^d+(\frac12,\dots,\frac12)$ nearest $x_n$. So Corollary~\ref{cor:random} contains \cite[Theorem~1.2]{Stoiber} on $\Z^d$.
+
+\section{The propagator of a short-range Hamiltonian}\label{sec:prop}
+
+\begin{lemma}\label{lem:prop}
+Let $H$ be a Hamiltonian.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $M\ge0$ there is $C_M$ with $\bignorm{\jb{\cdot-x}^Me^{itH}\delta_x}\le C_M(1+\abs t)^M$ for all $x$ and $t$.
+\item If $g\in C_c^\infty(\R)$ then $\bignorm{g(H)(x,y)}\le C_M\jb{x-y}^{-M}$ for all $M$.
+\item Let $H_I$ be an interface of $H_1,H_2$, let $x\in\Omega_i^\circ$ and $g\in C_c^\infty(\R)$. Then for all $M$,
+\[
+  \bignorm{(g(H_I)-g(H_i))\delta_x}\le C_M\jb x^{-M}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) It suffices to treat integers $M$. Fix $n$, let $W(y)=\min(1+\abs{y-x},n)$ and $u_t=e^{itH}(\delta_x\otimes v)$ with $\abs v=1$. Induction on $M$ gives $\norm{W^Mu_t}\le C_M(1+\abs t)^M$ uniformly in $n$, the case $M=0$ being clear. We have $\frac{d}{dt}\norm{W^Mu_t}\le\norm{[W^M,H]u_t}\le\norm{[W^M,H]W^{-(M-1)}}\,\norm{W^{M-1}u_t}$. Since $\abs{W(y)-W(z)}\le\abs{y-z}$ and $W\ge1$,
+\[
+  \abs{W(y)^M-W(z)^M}\le M\abs{y-z}\,W(z)^{M-1}(1+\abs{y-z})^{M-1},
+\]
+so the operator $[W^M,H]W^{-(M-1)}$ has kernel bounded by $M\abs{y-z}(1+\abs{y-z})^{M-1}\norm{H(y,z)}$ and is bounded by the Schur test and \eqref{eq:short}. Integrate and let $n\to\infty$.
+
+(b) Write $g(H)=\frac1{2\pi}\int\hat g(t)e^{itH}\,dt$ and use (a) with the rapid decay of $\hat g$.
+
+(c) Put $D=H_I-H_i$, $L=\jb x$ and $R=L^\alpha/2$. By Duhamel's formula,
+\[
+  \bignorm{(e^{itH_I}-e^{itH_i})\delta_x}\le\int_0^{\abs t}\bignorm{D\,u_r}\,dr,\qquad u_r=e^{\pm irH_i}\delta_x.
+\]
+Split $u_r$ into its parts inside and outside $B(x,R)$. A point $y$ of $B(x,R)$ lies in $\Omega_i$ and has $\jb y\ge L-R\ge L/2$, so $\norm{D\chi_{B(x,R)}u_r}\le\sum_{y\in B(x,R)}\norm{D\delta_y}\le C_kL^{\alpha d-k}$. Outside, (a) gives $\norm{D\chi_{B(x,R)^c}u_r}\le 2K\,C_kR^{-k}(1+\abs r)^k$. Choose $k$ large and integrate against $\hat g$.
+\end{proof}
+
+\section{Comparison of Fermi projections}\label{sec:fermi}
+
+\begin{lemma}\label{lem:fermi}
+Let $H_I$ be an interface of $H_1$ and $H_2$, and let $H=H_i$ have a mobility gap at $E$. Then for every $p$ there is $C_p$ with
+\[
+  \bignorm{(F(H_I)-F(H))\delta_x}\le C_p\jb x^{-p}\qquad(x\in\Omega_i^\circ).
+\]
+\end{lemma}
+
+Nothing is assumed about $H_I$ beyond short range. The proof splits the lattice as in Figure~\ref{fig:split}: close to $x$ the two Hamiltonians almost agree, and far from $x$ the resolvent of the \emph{bulk} operator is small.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[black!7] (-5,-2.2) rectangle (3.4,2.2);
+  \fill[black!28] (3.4,-2.2) rectangle (5,2.2);
+  \draw[thick,black,fill=white] (-0.6,0) circle (1.7);
+  \fill (-0.6,0) circle (1.6pt) node[below] {$x$};
+  \foreach \ang in {20,70,130,205,300}
+    {\draw[-{Stealth},decorate,decoration={snake,amplitude=0.6mm,segment length=2.6mm,post length=1.5mm},black!55] (-0.6,0) -- ++(\ang:2.25);}
+  \node at (-0.6,0.85) {$D\approx0$};
+  \node at (-3.6,1.5) {$\Phi_x(y)\approx0$};
+  \node at (4.2,1.5) {$D\ne0$};
+  \node at (-3.6,-1.5) {$\Omega_i$};
+  \draw[<->] (-0.6,0) -- node[below right=-2pt] {$R$} ++(-35:1.7);
+\end{tikzpicture}
+\caption{The proof of Lemma~\ref{lem:fermi}. Inside the ball of radius $R=\jb x^\alpha/2$ the difference $D=H_I-H_i$ is rapidly small; outside it the resolvent of $H_i$ from $x$ is rapidly small. The grey region, where $D$ is not small, is reached only through the second effect.}
+\label{fig:split}
+\end{figure}
+
+Throughout the proof put $D=H_I-H$, $L=\jb x$, $R=L^\alpha/2$, so that $\norm{D\delta_y}\le C_qL^{-q}$ for $y\in B(x,R)$. For $0<\tau\le1$ let $\Gamma_\tau=\Gamma\setminus\{E+i\eta:\abs\eta<\tau\}$ (Figure~\ref{fig:contour}) and $f_\tau(H)=\frac1{2\pi i}\int_{\Gamma_\tau}G(z)\,dz$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw[->] (-4.4,0) -- (3.4,0) node[right] {$\Re z$};
+  \draw[->] (1,-1.7) -- (1,1.8) node[above] {$\Im z$};
+  \draw[line width=3pt,black!28] (-2.6,0) -- (2.4,0);
+  \draw[thick,black!55] (1,0.4) -- (1,1.2) -- (-3.6,1.2) -- (-3.6,-1.2) -- (1,-1.2) -- (1,-0.4);
+  \draw[-{Stealth},thick,black!55] (-0.6,1.2) -- (-1.1,1.2);
+  \draw[-{Stealth},thick,black!55] (-1.1,-1.2) -- (-0.6,-1.2);
+  \draw[densely dotted,thick] (1,-0.4) -- (1,0.4);
+  \fill (1,0.4) circle (1.4pt) (1,-0.4) circle (1.4pt) (1,0) circle (1.8pt);
+  \node[right] at (1,0.4) {$E+i\tau$};
+  \node[right] at (1,-0.4) {$E-i\tau$};
+  \node[below left] at (1,0) {$E$};
+  \node[above] at (-3.6,1.2) {$-K-1+i$};
+  \node[above] at (1.45,1.2) {$E+i$};
+  \node[below] at (-0.6,-0.05) {$\operatorname{Spec}$};
+  \node at (-2.6,0.75) {$\Gamma_\tau$};
+\end{tikzpicture}
+\caption{The contour $\Gamma_\tau$: the boundary of the rectangle with a gap of height $2\tau$ where it crosses the spectrum at $E$.}
+\label{fig:contour}
+\end{figure}
+
+A direct computation of the omitted segment gives, for real $\lambda$ with $\abs\lambda\le K$,
+\[
+  \one_{(-\infty,E)}(\lambda)-f_\tau(\lambda)=\frac1\pi\arctan\frac{\tau}{E-\lambda}\quad(\lambda\ne E),\qquad f_\tau(E)=\tfrac12.
+\]
+Since $\theta/\pi\le\sin\theta$ on $[0,\pi/2]$, in all cases
+\begin{equation}\label{eq:ktau}
+  \abs{F(\lambda)-f_\tau(\lambda)}\le k_\tau(\lambda):=\frac{\tau}{\sqrt{(\lambda-E)^2+\tau^2}},
+\end{equation}
+see Figure~\ref{fig:arctan}. Moreover $k_\tau(\lambda)^2=\tau\,\Im(\lambda-E-i\tau)^{-1}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[->] (-5,0) -- (5,0) node[right] {$\lambda$};
+  \draw[->] (0,-1.45) -- (0,2.75);
+  \draw[thick,black] plot[domain=-4.8:-0.01,samples=120] (\x,{2.2*atan(0.6/(-\x))/180});
+  \draw[thick,black] plot[domain=0.01:4.8,samples=120] (\x,{2.2*atan(0.6/(-\x))/180});
+  \draw[thick,black!55,dashed] plot[domain=-4.8:4.8,samples=160] (\x,{2.2*0.6/sqrt(\x*\x+0.36)});
+  \fill[black] (0,-1.1) circle (1.6pt);
+  \draw[black,fill=white] (0,1.1) circle (1.6pt);
+  \draw[black,fill=white] (0,-1.1) ++(0,0) circle (1.6pt);
+  \fill[black] (0,-1.1) circle (1.6pt);
+  \node[right] at (0.15,2.2) {$1$};
+  \node[left] at (-0.1,1.15) {$\tfrac12$};
+  \node[left] at (-0.1,-1.1) {$-\tfrac12$};
+  \node at (-2.6,0.95) {$k_\tau$};
+  \node at (2.6,-0.55) {$F-f_\tau$};
+  \node[below] at (-0.25,0) {$E$};
+\end{tikzpicture}
+\caption{The error $F-f_\tau$ (solid) and the majorant $k_\tau$ (dashed). At $\lambda=E$ the error is $-\tfrac12$. The majorant is small except within distance of order $\tau$ from $E$, where the spectral weight is controlled by \textup{(S)}.}
+\label{fig:arctan}
+\end{figure}
+
+By \textup{(S)} and a dyadic decomposition of the spectral measure of $\delta_x$,
+\begin{equation}\label{eq:kbulk}
+  \bignorm{k_\tau(H)\delta_x}^2\le C\tau^\kappa L^\nu .
+\end{equation}
+For any self-adjoint $B$ the pointwise bound \eqref{eq:ktau} gives $\norm{(F-f_\tau)(B)\psi}\le\norm{k_\tau(B)\psi}$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:fermi} under \textup{(R)}]
+Put $Y_x=\int_\Gamma\norm{D\,G(z)\delta_x}\,\abs{dz}$. Since $\norm{G(z)}\le\abs{\Im z}^{-1}$ on the parts of $\Gamma$ near the real axis at $E$, and $\norm{G(z)}\le1$ on the rest, $\norm{G(y,x;z)}\le w(z)\norm{G(y,x;z)}^s$ on $\Gamma$. Hence $Y_x\le\sum_y\norm{D\delta_y}\,\Phi_x(y)$. Splitting the sum at $\abs{y-x}=R$ and using \textup{(R)}, with $\norm D\le2K$ outside the ball, gives $Y_x\le C_qL^{-q}$ for every $q$.
+
+First, the resolvent identity and $\norm{(z-H_I)^{-1}}\le\tau^{-1}$ on $\Gamma_\tau$ give
+\begin{equation}\label{eq:ftau}
+  \bignorm{(f_\tau(H_I)-f_\tau(H))\delta_x}\le\frac{Y_x}{2\pi\tau}.
+\end{equation}
+Second, with $z=E+i\tau$, the identity $(H_I-z)^{-1}=(H-z)^{-1}-(H_I-z)^{-1}D(H-z)^{-1}$ gives
+\[
+  \norm{k_\tau(H_I)\delta_x}^2=\tau\Im\ip{\delta_x}{(H_I-z)^{-1}\delta_x}\le\norm{k_\tau(H)\delta_x}^2+\norm{D\,G(E+i\tau)\delta_x}.
+\]
+Let $\tau_0=L^{-a}$. The segment $E+i[\tau_0,2\tau_0]$ is part of $\Gamma$, so for some $\tau\in[\tau_0,2\tau_0]$ we have $\norm{DG(E+i\tau)\delta_x}\le Y_x/\tau_0$. For this $\tau$ the triangle inequality, \eqref{eq:ftau}, \eqref{eq:ktau} and \eqref{eq:kbulk} give
+\[
+  \bignorm{(F(H_I)-F(H))\delta_x}\le 2\norm{k_\tau(H)\delta_x}+\Bigl(\frac{Y_x}{\tau_0}\Bigr)^{1/2}+\frac{Y_x}{2\pi\tau_0}.
+\]
+Choose $a$ with $a\kappa-\nu\ge 2p$ and then $q\ge a+2p$. Small values of $L$ are covered by the constant.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:fermi} under \textup{(L)}]
+Take $g\in C_c^\infty(\R)$ with $0\le g\le1$, $g=1$ on $[E-\rho,E+\rho]$ and $\operatorname{supp}g\subset I_\rho$, and set $\psi=g(H)\delta_x$. The function $F(1-g)$ agrees on $[-K,K]$ with some $k\in C_c^\infty$. Applying Lemma~\ref{lem:prop}(c) twice, to $g$ and to $k$,
+\[
+  F(H_I)(1-g)(H)\delta_x=k(H_I)\delta_x+O(L^{-p})=F(H)(1-g)(H)\delta_x+O(L^{-p}),
+\]
+so it remains to compare $F(H_I)\psi$ with $F(H)\psi$. Let $0<\tau\le\frac12$. For $z\in\Gamma_\tau$ the function $\lambda\mapsto\tau g(\lambda)/(z-\lambda)$ is bounded by $2$ and supported in $I_\rho$, so by \textup{(L)} $\norm{(G(z)\psi)(y)}\le C_m\tau^{-1}\jb{x-y}^{-m}L^\nu$. Splitting at $\abs{y-x}=R$, $\norm{DG(z)\psi}\le C_qL^{-q}/\tau$. The resolvent identity gives $\norm{(f_\tau(H_I)-f_\tau(H))\psi}\le C_qL^{-q}/\tau^2$, and as above
+\[
+  \norm{k_\tau(H_I)\psi}^2\le\norm{k_\tau(H)\psi}^2+C_qL^{-q}/\tau .
+\]
+Finally $\norm{k_\tau(H)\psi}\le\norm{k_\tau(H)\delta_x}$. Taking $\tau=L^{-a}$ and using \eqref{eq:kbulk} finishes the proof as before.
+\end{proof}
+
+\subsection{Condition \textup{(S)} cannot be dropped}\label{sec:remarks}
+Lemma~\ref{lem:fermi} is false without \textup{(S)}, even for diagonal operators. Take $H(x,x)=e^{-\abs x^2}$ and $H_I(x,x)=e^{-\abs x^2}-2e^{-\abs x}$, and $E=0$. The difference decays exponentially, neither operator has the eigenvalue $0$, and $H$ satisfies \textup{(L)} with $\nu=0$ and \textup{(R)} with $\nu=2$. But $H>0$ and $H_I<0$, so $F(H)=0$ and $F(H_I)=1$: the difference of Fermi projections has norm $1$ on every $\delta_x$ (Figure~\ref{fig:counter}). Here \textup{(S)} fails since $\norm{\one_{[-t,t]}(H)\delta_x}=1$ for $t=e^{-\abs x^2}$. The invariants of $H$ and $H_I$ vanish, so this does not contradict Theorem~\ref{thm:main}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[->] (-5,0) -- (5,0) node[right] {$x$};
+  \draw[->] (0,-2.3) -- (0,2.2);
+  \node[right] at (0,1.95) {value on the diagonal};
+  \foreach \x in {-4,-3,...,4}
+  {
+    \pgfmathsetmacro{\a}{1.6*exp(-\x*\x/3)}
+    \pgfmathsetmacro{\b}{\a-3.2*exp(-abs(\x)/1.7)*0.9}
+    \draw[black,thick] (\x-0.06,0) -- (\x-0.06,\a);
+    \fill[black] (\x-0.06,\a) circle (2pt);
+    \draw[black!55,thick] (\x+0.06,0) -- (\x+0.06,\b);
+    \fill[black!55] (\x+0.06,\b) circle (2pt);
+  }
+  \node at (-3.0,1.2) {$H(x,x)>0$};
+  \node at (-3.0,-1.4) {$H_I(x,x)<0$};
+\end{tikzpicture}
+\caption{A schematic picture of the example of Section~\ref{sec:remarks}: the two diagonals approach each other rapidly but lie on opposite sides of $E=0$, so the Fermi projections are $0$ and $1$.}
+\label{fig:counter}
+\end{figure}
+
+\section{The index pairings in a large region}\label{sec:pairing}
+Fix $\beta=\alpha/(4(d+1))$. In this section $H$ is one of $H_1,H_2,H_I$, and $H_I$ satisfies \eqref{eq:LI} with $m>m_0(\nu')$.
+
+\subsection{Off-diagonal decay and the commutator}\label{sec:comm}
+\begin{lemma}\label{lem:decay}
+For $x\ne y$, $\norm{A(H)(x,y)}\le C\jb{x-y}^{-(d+2)}\jb y^{\beta}$, and the same holds for $A(H)^*$.
+\end{lemma}
+\begin{proof}
+It is enough to show that $\norm{F(H)(x,y)}$ is bounded in this way, since off the diagonal the entries of $A(H)$ are blocks of $F(H)$ or of $-2F(H)$. For a bulk operator under \textup{(R)}, $E$ is not an eigenvalue by \textup{(S)}, so $f_\tau(H)\to F(H)$ strongly as $\tau\downarrow0$, and hence $F(H)(y,x)=\frac1{2\pi i}\int_\Gamma G(y,x;z)\,dz$, with norm at most $\Phi_x(y)/(2\pi)$, so that $\norm{F(H)(y,x)}\le C_m\jb{x-y}^{-m}\jb x^\nu$ for every $m$. Under \textup{(L)} write $F=F(1-g)+Fg$ and use Lemma~\ref{lem:prop}(b) for the first term and \textup{(L)} for the second; this gives the same bound. For $H_I$ it is \eqref{eq:LI}.
+
+So in all cases $\norm{F(H)(x,y)}\le\min\bigl(1,C\jb{x-y}^{-m'}\jb x^{\mu}\bigr)$ with $\mu=\nu'$, $m'=m$ for $H_I$, and with $\mu=\nu$ and $m'$ arbitrary for the bulks. Raising the second bound to the power $\theta=(d+2)/m'\le1$ gives $C\jb{x-y}^{-(d+2)}\jb x^{\mu\theta}$, and $\mu\theta<\beta$ by \eqref{eq:m0}, or by choosing $m'$ large. Since $F(H)$ is self-adjoint the weight may be placed on either variable.
+\end{proof}
+
+\begin{lemma}\label{lem:comm}
+For $r\ge1$ and $c\in\Z^d+(\frac12,\dots,\frac12)$,
+\[
+  \bignorm{[A(H),M_c]\,\chi_{\{\abs{y-c}>r\}}}\le C\jb c^{\beta}r^{\beta-1},
+\]
+and the same for $A(H)^*$. For every $c\in\R^d\setminus\Z^d$ the commutator $[A(H),M_c]$ is compact.
+\end{lemma}
+\begin{proof}
+The kernel of the commutator is $A(H)(x,y)\,(M_c(y)-M_c(x))$, the two factors acting on different tensor factors, and $\norm{M_c(x)-M_c(y)}\le C\min\bigl(1,\abs{x-y}/\abs{y-c}\bigr)$, since the phase $u_c$ varies slowly far from $c$ (Figure~\ref{fig:phase}). For $\abs{y-c}>r\ge1$ we have $\jb y^\beta\le\jb c^\beta(1+\abs{y-c})^\beta$, so by Lemma~\ref{lem:decay} the kernel is at most $C\jb c^\beta r^{\beta-1}\jb{x-y}^{-(d+1)}$; apply the Schur test. For arbitrary $c$ the same estimate, with constants depending on $c$, shows that the commutator is a norm limit of finite-rank operators.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \foreach \ang in {0,30,...,330}
+    {\draw[-{Stealth},thick,black] (\ang:1.1) -- (\ang:1.75);}
+  \draw[thick,black!45] (0,0) circle (1.1);
+  \fill[black!55] (0,0) circle (2pt);
+  \node[below] at (0,-0.05) {$c$};
+  \fill (4.4,0.9) circle (1.6pt) node[above] {$x$};
+  \fill (5.0,0.7) circle (1.6pt) node[below] {$y$};
+  \draw[-{Stealth},thick,black] (4.4,0.9) -- ++(11.6:0.75);
+  \draw[-{Stealth},thick,black] (5.0,0.7) -- ++(8:0.75);
+  \draw[densely dashed,black!55] (0,0) -- (4.4,0.9);
+  \draw[densely dashed,black!55] (0,0) -- (5.0,0.7);
+  \node at (4.7,-0.75) {$\abs{u_c(x)-u_c(y)}\le \dfrac{2\abs{x-y}}{\abs{y-c}}$};
+\end{tikzpicture}
+\caption{The Dirac phase centred at $c$ (arrows) varies quickly near $c$ and slowly far away. Far from $c$ it almost commutes with any operator that moves particles a short distance, such as the Fermi projection.}
+\label{fig:phase}
+\end{figure}
+
+Consequently $[P,V]$ is compact for the pair $(P,V)$ of \eqref{eq:T}, and $V$ is unitary (in a chiral class with $d$ odd this uses that $0$ is not an eigenvalue). Since
+\[
+  1-T_c^*T_c=Q^*Q,\qquad Q=(1-P)VP=(1-P)[V,P],
+\]
+and similarly for $1-T_cT_c^*$ with $V^*$, the operator $T_c=T_c(H)$ is a Fredholm operator of norm at most $1$.
+
+\subsection{Dependence on the centre}\label{sec:centre}
+Since $M_c-M_{c'}$ tends to zero at infinity, $T_c-T_{c'}$ is compact, so the index $\Ind T_c$ does not depend on $c$. In the parity cases with $d\ge2$, the map $c\mapsto T_c$ is norm continuous on the connected set $\R^d\setminus\Z^d$, and the even multiplicity of the eigenvalues of $T_c^*T_c$ in $(0,\frac12]$ shows that $\dim\ker T_c\bmod2$ is locally constant, hence constant. For $d=1$ the set $\R\setminus\Z$ is not connected, and here the invariant itself can depend on $c$. The dependence is universal.
+
+\begin{lemma}\label{lem:anti}
+Let $d=1$, let $\sigma$ be D or DIII, and let $E_c=P_c=\chi_{\{x>c\}}$. Then, with a suitable identification of the fibres, $A=A(H)$ is antisymmetric \textup{(}$A^t=-A$ in the position basis\textup{)}. Consequently every eigenvalue of $T_c^*T_c$ in $(0,1)$ has even multiplicity, and for $c<c'$
+\[
+  \Inv_c(H)\equiv\Inv_{c'}(H)+n_A\,\#\bigl(\Z\cap(c,c')\bigr)\pmod2,
+\]
+where $n_A$ is the dimension of the fibre on which $A$ acts.
+\end{lemma}
+\begin{proof}
+In class D one may take $\Xi$ to be complex conjugation, so $H$ is purely imaginary, and so is $A=\sgn H$, which is therefore antisymmetric. In class DIII, identify the two eigenspaces of $J$ by means of $\Theta$; then $\Theta H\Theta^{-1}=H$ reads $U^t=-U$. Both identifications act on the fibre only and commute with $E_c$.
+
+Let $a$ be antisymmetric and $a^*av=\lambda v$ with $\lambda>0$. Then $v'=\lambda^{-1/2}\overline{av}$ is again an eigenvector with eigenvalue $\lambda$, the map $v\mapsto v'$ is antiunitary on the eigenspace, and its square is $-1$. Hence $v'\perp v$ and the eigenspace is even-dimensional. The parity of $\dim\ker a$ is therefore constant along norm-continuous paths of antisymmetric Fredholm operators (compare \cite{AtiyahSinger,SchulzBaldesZ2}). Apply this to the compression $A_c=E_cAE_c$ on $\ran E_c$, whose kernel is $\ker T_c$. With $q=\chi_{(c,c')}$, $A_c$ differs from $E_{c'}AE_{c'}\oplus qAq$ by a finite-rank antisymmetric operator, and $qAq$ is an antisymmetric matrix of size $n_A\,\#(\Z\cap(c,c'))$, whose kernel has dimension congruent to this size modulo $2$.
+\end{proof}
+
+In particular $\Inv_c(H)-\Inv_c(H')$ does not depend on $c$ for any two Hamiltonians $H,H'$ of the class with compact commutators, in every case. Only such differences enter Theorem~\ref{thm:main}.
+
+\begin{example}\label{ex:dimer}
+On $\ell^2(\Z)$ let $h(2m,2m+1)=i$ and $h(2m+1,2m)=-i$, all other entries being zero. This is a class D Hamiltonian with $h^2=1$ and fibre of dimension one. For $c\in(2m-1,2m)$ the cut runs between two dimers and $E_chE_c+1-E_c$ is unitary, while for $c\in(2m,2m+1)$ it cuts a dimer and leaves one unpaired site, so $\Inv_c(h)=1$ (Figure~\ref{fig:dimer}). The same happens in class DIII on $\ell^2(\Z;\C^2)$ with $U$ given by $U(2m,2m+1)=1=-U(2m+1,2m)$. In these examples the fibre on which $A$ acts is one-dimensional. The class D example is in the standard form of \cite[Definition~2.5]{Stoiber}, so for $d=1$ the independence of the centre asserted in \cite[Proposition~6.1]{Stoiber} requires in class D that the fibre be even-dimensional. In class DIII that standard form already makes $n_A$ even. The differences of invariants used in \cite[Section~7]{Stoiber} do not depend on the centre in either case.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \foreach \row/\cut in {1.3/1.5, 0/2.5}
+  {
+    \foreach \a in {0,2,4,6}
+      {\draw[line width=2.4pt,black!34] (\a,\row) -- (\a+1,\row);}
+    \foreach \x in {0,...,7}
+      {\fill (\x,\row) circle (2.2pt);}
+    \draw[thick,black!55,dashed] (\cut,\row-0.45) -- (\cut,\row+0.45);
+  }
+  \draw[thick,black!55] (3,0) circle (0.22);
+  \node[left] at (-0.4,1.3) {$\Inv_c=0$};
+  \node[left] at (-0.4,0) {$\Inv_c=1$};
+  \node[above] at (1.5,1.75) {$c$};
+  \node[above] at (2.5,0.45) {$c$};
+  \node[below] at (3,-0.25) {unpaired};
+\end{tikzpicture}
+\caption{The dimerised chain of Example~\ref{ex:dimer}, with the half-line $x>c$ to the right of the cut. A cut inside a dimer leaves one site without partner, which lies in the kernel of the compression.}
+\label{fig:dimer}
+\end{figure}
+
+\subsection{Low singular vectors sit near the centre}\label{sec:low}
+From now on $c\in\Z^d+(\frac12,\dots,\frac12)$. \phantomsection\label{def:ran}Let $\mathcal W=\ran\one_{[0,1/2]}(T_c^*T_c)$.
+
+\begin{lemma}\label{lem:low}
+For every unit vector $v\in\mathcal W$ and every $r\ge1$,
+\begin{equation}\label{eq:tail}
+  \norm{\chi_{\{\abs{x-c}>r\}}v}\le C\jb c^{\beta}r^{\beta-1},
+\end{equation}
+and $\dim\mathcal W\le C\jb c^{d\beta/(1-\beta)}$. The same holds for $T_cT_c^*$.
+\end{lemma}
+\begin{proof}
+On $\mathcal W$ the operator $b=Q^*Q=1-T_c^*T_c$ is bounded below by $\frac12$. So $v=Q^*(Qb^{-1}v)$, with $\norm{Qb^{-1}v}^2=\ip{b^{-1}v}{v}\le2$. Hence $\norm{\chi v}\le\sqrt2\norm{Q\chi}\le\sqrt2\norm{[V,P]\chi}$ for any multiplication projection $\chi$, and Lemma~\ref{lem:comm} gives \eqref{eq:tail}. Choose $r_0\le C\jb c^{\beta/(1-\beta)}$ so that the right side of \eqref{eq:tail} is at most $\frac12$. Then $v\mapsto\chi_{\{\abs{x-c}\le r_0\}}v$ is injective on $\mathcal W$, so $\dim\mathcal W$ is at most the rank of that projection, which is $O(r_0^d)$. The statement for $T_cT_c^*$ follows with $V^*$ in place of $V$.
+\end{proof}
+
+\subsection{Comparison at a distant centre}\label{sec:compare}
+Let $c=c_n$ be one of the centres of Definition~\ref{def:G}(ii) for the bulk $i$, put $S=T_c(H_I)$ and $S_1=T_c(H_i)$, and let $r=\jb c^\alpha/16$. For $x\in B(c,4r)$ one checks that $B(x,\jb x^\alpha/2)\subset B(c,\jb c^\alpha)$, since $\jb x\le\frac54\jb c$; hence $B(c,4r)\cap\Z^d\subset\Omega_i^\circ$ (Figure~\ref{fig:balls}). Moreover $\jb x\ge\frac34\jb c$ there.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[black!7] (0,0) circle (3.1);
+  \draw[thick,black] (0,0) circle (3.1);
+  \draw[thick,dashed] (0,0) circle (1.6);
+  \draw[thick,dotted] (0,0) circle (0.8);
+  \fill[black!22] (0,0) circle (0.4);
+  \fill (0,0) circle (1.6pt);
+  \node[below] at (0,-0.02) {$c$};
+  \draw[<-] (0.28,0.28) -- (3.6,2.3) node[right] {$B(c,r)$};
+  \draw[<-] (0.75,0.28) -- (3.9,1.4) node[right] {$B(c,2r)$};
+  \draw[<-] (1.55,-0.4) -- (3.9,-0.6) node[right] {$B(c,4r)\subset\Omega_i^\circ$};
+  \draw[<-] (2.4,-1.96) -- (3.6,-2.3) node[right] {$B(c,\jb c^\alpha)\subset\Omega_i$};
+\end{tikzpicture}
+\caption{The nested balls of Lemma~\ref{lem:SS1}, with $r=\jb c^\alpha/16$ (not to scale). The low singular vectors are concentrated near $c$; the Fermi projections are compared on $B(c,4r)$; the operators $H_I$ and $H_i$ agree on $B(c,\jb c^\alpha)$.}
+\label{fig:balls}
+\end{figure}
+
+\begin{lemma}\label{lem:SS1}
+For every $p$ and $c=c_n$,
+\[
+  \bignorm{(S-S_1)\chi_{B(c,r)}}\le C_p\jb c^{-p},\qquad\bignorm{(S^*-S_1^*)\chi_{B(c,r)}}\le C_p\jb c^{-p}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:fermi}, summed over $x\in B(c,4r)$, $\norm{(A(H_I)-A(H_i))\chi_{B(c,4r)}}\le C_p\jb c^{-p}$, and likewise for the adjoints. For $d$ odd, $S-S_1=P_c(A(H_I)-A(H_i))P_c$ and $P_c$ commutes with $\chi$. For $d$ even write $F_I=F(H_I)$, $F_i=F(H_i)$, $g=G_c$. Then
+\[
+  S-S_1=F_Ig(F_I-F_i)+(F_I-F_i)gF_i-(F_I-F_i).
+\]
+Apply this to $\chi_{B(c,r)}$. The first and third terms are controlled by the previous bound. In the middle term insert $1=\chi_{B(c,2r)}+(1-\chi_{B(c,2r)})$ to the left of $gF_i\chi_{B(c,r)}$; $g$ commutes with these projections. The first part is controlled by $(F_I-F_i)\chi_{B(c,2r)}$, and the second by $\norm{(1-\chi_{B(c,2r)})F_i\chi_{B(c,r)}}\le C_p\jb c^{-p}$, which follows from the decay of the bulk kernel of $F_i$ in the proof of Lemma~\ref{lem:decay}. The adjoints are treated in the same way with $g^*$.
+\end{proof}
+
+\begin{proposition}\label{prop:compare}
+For all large $n$, $\Inv_{c_n}(H_I)=\Inv_{c_n}(H_i)$.
+\end{proposition}
+\begin{proof}
+Let $v$ be a unit vector in the space $\mathcal W$ of $S$ or of $S_1$. By Lemma~\ref{lem:SS1} on $B(c,r)$, and \eqref{eq:tail} outside (with $\norm{S-S_1}\le2$),
+\begin{equation}\label{eq:eps}
+  \norm{(S-S_1)v}\le\varepsilon:=C_p\jb c^{-p}+C\jb c^{\beta-\alpha(1-\beta)},
+\end{equation}
+and the same for the adjoints with $\mathcal W$ defined through $TT^*$. By Lemma~\ref{lem:low}, each of $S^*S$, $S_1^*S_1$, $SS^*$, $S_1S_1^*$ has at most $\ell\le C\jb c^{d\beta/(1-\beta)}$ eigenvalues in $[0,\frac12]$, counted with multiplicity. Let $h=1/(100(\ell+1))$. There is $t\in(\frac14,\frac38)$ at distance more than $h$ from all these at most $4\ell$ numbers (Figure~\ref{fig:spectrum}). Since $\beta\le\alpha/8$ one checks
+\[
+  \frac{d\beta}{1-\beta}+\beta<\alpha(1-\beta),
+\]
+so $\varepsilon/h\to0$ as $n\to\infty$ (take $p$ large). Take $n$ so large that $3\varepsilon<2h$ and $\varepsilon\le1$.
+
+Let $n(S)=\rank\one_{[0,t]}(S^*S)$. For a unit vector $v$ in that range, $\norm{Sv}^2\le t-h$, hence $\norm{S_1v}^2\le t-h+3\varepsilon<t+h$. By the min--max principle $S_1^*S_1$ has at least $n(S)$ eigenvalues below $t+h$, and these lie in $[0,t]$. Hence $n(S_1)\ge n(S)$, and by symmetry $n(S)=n(S_1)$. The same holds for $S^*$ and $S_1^*$. Since the nonzero spectra of $S^*S$ and $SS^*$ coincide, $\Ind S=n(S)-n(S^*)$, so $\Ind S=\Ind S_1$. In the parity cases the eigenvalues in $(0,t]$ come in pairs, so $\dim\ker S\equiv n(S)\pmod 2$, and the same for $S_1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \foreach \y/\lab in {1.1/$S^*S$,0/$S_1^*S_1$}
+  {
+    \draw[->] (0,\y) -- (10,\y);
+    \node[left] at (0,\y) {\lab};
+    \foreach \s in {0,0.15,0.9,1.0,2.4,4.6}
+      {\fill[black] (\s+0.02*\y,\y) circle (2pt);}
+    \draw[line width=3pt,black!22] (7.2,\y) -- (9.6,\y);
+  }
+  \fill[black!28,opacity=0.55] (3.25,-0.35) rectangle (3.95,1.45);
+  \draw[thick,black!55] (3.6,-0.35) -- (3.6,1.45);
+  \node[above] at (3.6,1.45) {$t$};
+  \draw[<->] (3.25,-0.55) -- (3.95,-0.55);
+  \node[below] at (3.6,-0.55) {$2h$};
+  \draw (0,-0.08) -- (0,0.08) node[below=6pt] {$0$};
+  \draw (6,-0.08) -- (6,0.08) node[below=6pt] {$\tfrac12$};
+\end{tikzpicture}
+\caption{The counting argument of Proposition~\ref{prop:compare}. There are at most $\ell$ eigenvalues below $\tfrac12$, so there is a level $t$ with a margin $h$ of order $1/\ell$ free of them; the eigenvalues of the two operators move by much less than $h$.}
+\label{fig:spectrum}
+\end{figure}
+
+\section{Proof of the theorem and its corollaries}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The operators $T_c(H_I)$, $T_c(H_1)$, $T_c(H_2)$ are Fredholm by Section~\ref{sec:comm}. For $i=1,2$, Proposition~\ref{prop:compare} gives $\Inv_c(H_I)=\Inv_c(H_i)$ at some centre $c=c_n$. By Section~\ref{sec:centre} the difference $\Inv_c(H_I)-\Inv_c(H_i)$ does not depend on $c$. Hence it vanishes for all $c$, for $i=1$ and for $i=2$ (Figure~\ref{fig:chain}).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+  \node[draw,thick,fill=black!9,minimum width=2.2cm,minimum height=8mm] (a) at (0,1.6) {$\Inv_{c}(H_1)$};
+  \node[draw,thick,fill=black!22,minimum width=2.2cm,minimum height=8mm] (b) at (5.2,1.6) {$\Inv_{c}(H_I)$};
+  \node[draw,thick,fill=black!22,minimum width=2.2cm,minimum height=8mm] (cc) at (5.2,0) {$\Inv_{c'}(H_I)$};
+  \node[draw,thick,fill=black!13,minimum width=2.2cm,minimum height=8mm] (dd) at (0,0) {$\Inv_{c'}(H_2)$};
+  \draw[thick] (a) -- node[above] {near $c=c_n$} (b);
+  \draw[thick] (cc) -- node[below] {near $c'=c_m'$} (dd);
+  \draw[thick,dashed] (b) -- node[right] {change of centre} (cc);
+  \draw[thick,dashed] (a) -- node[left] {$=$ ?} (dd);
+\end{tikzpicture}
+\caption{The logic of the proof. The horizontal identities come from comparison at distant centres in the two bulk regions, the vertical one from the independence of the centre, and together they give $\Inv(H_1)=\Inv(H_2)$.}
+\label{fig:chain}
+\end{figure}
+
+\begin{proof}[Proof of Corollary~\ref{cor:zone}]
+Suppose such a $C$ exists. We show that \eqref{eq:LI} holds, with exponent $\nu^*$ and decay $m-\nu^*>m_0(\nu^*)$, contradicting Theorem~\ref{thm:main}. If $x\in Z$ there is nothing to prove. If $y\in Z$, apply the bound to $(y,x)$ and use $\jb y\le\jb x\jb{x-y}$. If neither is in $Z$, let $u$ be the one of $x,y$ with the larger modulus, $v$ the other, and $u\in\Omega_j^\circ$. By Lemma~\ref{lem:fermi}, $\norm{F(H_I)(v,u)}\le\norm{F(H_j)(v,u)}+C_p\jb u^{-p}$, and $\jb{u-v}\le2\jb u$. The bulk kernel satisfies $\norm{F(H_j)(v,u)}\le C_{m'}\jb{u-v}^{-m'}\jb u^{\nu}$ for every $m'$. Hence $\norm{F(H_I)(v,u)}\le C\jb{u-v}^{-m}\jb u^{\nu}$, and $\jb u^\nu\le\jb x^\nu\jb{x-y}^{\nu}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gapped}]
+If $(a,b)$ contains no spectrum of $H_i$, then $f(H_i)=0$ for $f$ supported near $E$ and $\one_{[E-t,E+t]}(H_i)=0$ for small $t$, so $H_i$ has a mobility gap at every $E\in(a,b)$, and $F(H_i)$, hence $\Inv_c(H_i)$, does not depend on $E\in(a,b)$. If $E\notin\operatorname{Spec}(H_I)$ for some such $E$ (with $E=0$ in a class with a spectral symmetry), then $F(H_I)=g(H_I)$ for a smooth $g$, and Lemma~\ref{lem:prop}(b) gives \eqref{eq:LI} with $\nu'=0$ and every $m$. Theorem~\ref{thm:main} then contradicts $\Inv_c(H_1)\ne\Inv_c(H_2)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ae}]
+By Lemma~\ref{lem:Sfree}, \textup{(S)} holds for $H_1$ and $H_2$ at almost every $E$. Apply Theorem~\ref{thm:main} at each energy where all the hypotheses hold.
+\end{proof}
+
+\subsection{Random families}\label{sec:random}
+\begin{proof}[Proof of Corollary~\ref{cor:random}]
+Let $h$ be one of the families and suppose it satisfies \eqref{eq:stoiber-def} on an interval $\Delta$ around $0$, with exponent $s$. The points of $\Gamma\setminus\R$ are at a positive distance from $\operatorname{Spec}(h)\setminus\Delta$, so $\EE\,\Phi_x(y)\le A_k\jb{x-y}^{-k}$ for all $k$, as $w$ is integrable along $\Gamma$. Therefore $\EE\sum_y\jb{x-y}^m\Phi_x(y)$ is bounded uniformly in $x$; by Markov's inequality and the Borel--Cantelli lemma, almost surely $\sum_y\jb{x-y}^m\Phi_x(y)\le C_{m,\omega}\jb x^{d+1}$ for all $x$. This is \textup{(R)}.
+
+For \textup{(S)}, $\norm{\one_{[-t,t]}(h)\delta_x}^2\le 2t\,\norm{G(x,x;it)}$, and \eqref{eq:stoiber-def} gives $\EE\norm{\one_{[-t,t]}(h)\delta_x}^{2s}\le C t^s$. With $\kappa<1$ and $\nu s>d$, Markov's inequality and the Borel--Cantelli lemma over $x$ and $t=2^{-k}$ show that \textup{(S)} holds almost surely. So $h^{(1)}$ and $h^{(2)}$ have a mobility gap at $0$ for almost every $\omega$.
+
+If $h^{(I)}$ also satisfied \eqref{eq:stoiber-def}, then the first paragraph and $F(h^{(I)})(x,y)=\frac1{2\pi i}\int_\Gamma G(x,y;z)\,dz$ (valid since $0$ is not an eigenvalue) would give \eqref{eq:LI} almost surely, with $\nu'=d+1$ and every $m$. Theorem~\ref{thm:main} would then give $\Inv_c(h^{(1)})=\Inv_c(h^{(2)})$ almost surely, contrary to the hypothesis.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+In each problem we say where the argument above stops.
+
+\begin{problem}[Absolutely continuous spectrum]
+Let $d\ge2$, let $H_I$ be a half-space interface of $H_1$ and $H_2$ with a mobility gap at every $E\in\Delta$ and different invariants. Does $H_I$ have absolutely continuous spectrum in $\Delta$? For $d=2$ and integer invariants in a half-plane this is known under suitable assumptions \cite{BeckerYang}, and under a bulk spectral gap also \cite{BolsWerner,BolsCedzich,DrouotShapiroZhu}. The argument here stops at the spectral type because it works by contradiction: decay of $F(H_I)$ makes $T_c(H_I)$ Fredholm (Lemma~\ref{lem:comm}), and its failure carries no information about the spectral type.
+\end{problem}
+
+\begin{problem}[Weaker forms of localisation]
+Can two bulks with different invariants have an interface whose Fermi projection satisfies $\norm{F(H_I)(x,y)}\le C_x\jb{x-y}^{-m}$ for all $m$, with $C_x$ growing faster than every power of $\jb x$, or for some fixed small $m>0$? The proof stops at Lemma~\ref{lem:decay}, which needs $m$ large compared with the growth of the weight, so that $\beta$ stays small; with a subexponential weight the bound of Lemma~\ref{lem:low} on $\dim\mathcal W$ is no longer polynomial and the margin $h$ is lost against the error $C_p\jb c^{-p}$ of Lemma~\ref{lem:fermi}.
+\end{problem}
+
+\begin{problem}[Removing \textup{(S)}]
+Does Theorem~\ref{thm:main} remain true if the bulks satisfy only \textup{(R)} or \textup{(L)} and have no eigenvalue at $E$? Section~\ref{sec:remarks} shows that Lemma~\ref{lem:fermi} then fails. The proof stops at the estimate \eqref{eq:kbulk} of the spectral weight near $E$, which has no substitute without \textup{(S)}. A proof would have to use more than the comparison of the two Fermi projections.
+\end{problem}
+
+\begin{problem}[Weak invariants]
+Suppose that the strong invariants of the bulks agree but a weak invariant differs, for example for stacked layers of a two-dimensional insulator. Must \eqref{eq:LI} fail for a suitable interface? The proof stops at Proposition~\ref{prop:compare}: it compares pairings with a Dirac operator centred at a single point, and these detect only the strong invariant; a pairing localised along some directions only would be needed, and mobility-gap control of weak invariants is not available \cite[Chapter~7]{ProdanSchulzBaldes}.
+\end{problem}
+
+\begin{problem}[Thin regions]
+Can condition \textup{(ii)} of Definition~\ref{def:G} be replaced by the existence of balls $B(c_n,R_n)\cap\Z^d\subset\Omega_i$ with $R_n\to\infty$ arbitrarily slowly compared with $\abs{c_n}$? The proof stops at the counting step of Proposition~\ref{prop:compare}, which needs $\varepsilon/h\to0$ with $\varepsilon$ as in \eqref{eq:eps}. There the number $\ell\sim\jb c^{d\beta/(1-\beta)}$ of low eigenvalues grows with $\abs c$ because of the polynomial weights in the mobility gap, so the radius has to grow at least like a power of $\abs{c}$.
+\end{problem}
+
+\section*{Acknowledgments and funding}
+\sloppy Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par\fussy
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}. The agents that worked on this paper are named in the declaration below.
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+AI agents produced the mathematics and the text of this paper under the direction of the author. Three sessions of Claude Sonnet 5.6 (Anthropic) in the author's research system wrote and checked the statements, the proofs and the text of this paper. The first session formulated the interface condition and the mobility gap conditions and wrote the statements and proofs: the comparison of Fermi projections, the localisation of the low singular vectors, the counting argument and the random case. The second session read those proofs critically, supplied the argument on the independence of the centre in one dimension, gave the dimerised example on the parity invariant and the diagonal example showing that condition \textup{(S)} cannot be omitted, and ran a short numerical check of the comparison of Fermi projections on a one-dimensional chain, which is not used in the paper. The third session derived each step again, wrote the text, drew the figures, compared the quotations and attributions with the sources and assembled the cited works, using web search, the arXiv records and Crossref. The mathematics rests on the work of others. The question taken up here and the theorem for random families that it extends are Stoiber's \cite{Stoiber}, an earlier result of the same kind for a half space with a disordered boundary layer is due to Prodan and Schulz-Baldes \cite{ProdanSchulzBaldes}, the localisation hypothesis is of the type introduced by Aizenman and Molchanov \cite{AizenmanMolchanov}, and the facts on parity are those of Gro\ss mann and Schulz-Baldes \cite{GrossmannSchulzBaldes}. The author set the research direction. The author takes full responsibility for the mathematical claims, the citations and any remaining errors.
+
+\section*{Code and data availability}
+\sloppy No data sets were generated or analysed for this paper, and no step of the proofs relies on computer calculation. The figures are drawn in the source of this paper, which is distributed at \url{https://github.com/yspennstate/mobility-gap-interface-states}. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.
+\par\fussy
+
+\begin{thebibliography}{99}
+\bibitem{AizenmanGraf} M.~Aizenman and G.~M. Graf, \emph{Localization bounds for an electron gas}, J. Phys. A \textbf{31} (1998), 6783--6806.
+\bibitem{AizenmanMolchanov} M.~Aizenman and S.~Molchanov, \emph{Localization at large disorder and at extreme energies: an elementary derivation}, Comm. Math. Phys. \textbf{157} (1993), 245--278.
+\bibitem{AltlandZirnbauer} A.~Altland and M.~R. Zirnbauer, \emph{Nonstandard symmetry classes in mesoscopic normal-superconducting hybrid structures}, Phys. Rev. B \textbf{55} (1997), 1142--1161.
+\bibitem{AtiyahSinger} M.~F. Atiyah and I.~M. Singer, \emph{Index theory for skew-adjoint Fredholm operators}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{37} (1969), 5--26.
+\bibitem{BeckerYang} S.~Becker and M.~Yang, \emph{Don't mind the gap: absolutely continuous edge spectrum in a mobility gap}, arXiv:2609.25000, 2026.
+\bibitem{BellissardVanElstSchulzBaldes} J.~Bellissard, A.~van Elst and H.~Schulz-Baldes, \emph{The noncommutative geometry of the quantum Hall effect}, J. Math. Phys. \textbf{35} (1994), 5373--5451.
+\bibitem{BolsCedzich} A.~Bols and C.~Cedzich, \emph{Absolutely continuous edge spectrum of topological insulators with an odd time-reversal symmetry}, Lett. Math. Phys. \textbf{114} (2024), 99.
+\bibitem{BolsWerner} A.~Bols and A.~H. Werner, \emph{Absolutely continuous edge spectrum of Hall insulators on the lattice}, Ann. Henri Poincar\'e, 2021, doi:10.1007/s00023-021-01097-2.
+\bibitem{BrainFramework} \emph{Brain framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{DietleinGebertMueller} A.~Dietlein, M.~Gebert and P.~M\"uller, \emph{Perturbations of continuum random Schr\"odinger operators with applications to Anderson orthogonality and the spectral shift function}, J. Spectr. Theory \textbf{9} (2019), 921--965.
+\bibitem{DrouotShapiroZhu} A.~Drouot, J.~Shapiro and X.~Zhu, \emph{Absolutely continuous spectrum for truncated topological insulators}, arXiv:2410.02157, 2024.
+\bibitem{DrouotShapiroZhuZ2} A.~Drouot, J.~Shapiro and X.~Zhu, \emph{Edge spectrum for truncated $\Z_2$-insulators}, arXiv:2501.13096, 2025.
+\bibitem{ElgartGrafSchenker} A.~Elgart, G.~M. Graf and J.~H. Schenker, \emph{Equality of the bulk and edge Hall conductances in a mobility gap}, Comm. Math. Phys. \textbf{259} (2005), 185--221.
+\bibitem{GerminetKleinSchenker} F.~Germinet, A.~Klein and J.~H. Schenker, \emph{Dynamical delocalization in random Landau Hamiltonians}, Ann. of Math. \textbf{166} (2007), 215--244.
+\bibitem{GrafShapiro} G.~M. Graf and J.~Shapiro, \emph{The bulk-edge correspondence for disordered chiral chains}, Comm. Math. Phys. \textbf{363} (2018), 829--846.
+\bibitem{GrossmannSchulzBaldes} J.~Gro\ss mann and H.~Schulz-Baldes, \emph{Index pairings in presence of symmetries with applications to topological insulators}, Comm. Math. Phys. \textbf{343} (2016), 477--513.
+\bibitem{KatsuraKoma} H.~Katsura and T.~Koma, \emph{The noncommutative index theorem and the periodic table for disordered topological insulators and superconductors}, J. Math. Phys. \textbf{59} (2018), 031903.
+\bibitem{KellendonkRichterSchulzBaldes} J.~Kellendonk, T.~Richter and H.~Schulz-Baldes, \emph{Edge current channels and Chern numbers in the integer quantum Hall effect}, Rev. Math. Phys. \textbf{14} (2002), 87--119.
+\bibitem{Kitaev} A.~Kitaev, \emph{Periodic table for topological insulators and superconductors}, AIP Conf. Proc. \textbf{1134} (2009), 22--30.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24150837}
+\bibitem{MathBrainRepo} \emph{Math research brain: the method, with worked examples}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{ProdanLeungBellissard} E.~Prodan, B.~Leung and J.~Bellissard, \emph{The non-commutative $n$th-Chern number $(n\ge1)$}, J. Phys. A \textbf{46} (2013), 485202.
+\bibitem{ProdanSchulzBaldesChiral} E.~Prodan and H.~Schulz-Baldes, \emph{Non-commutative odd Chern numbers and topological phases of disordered chiral systems}, J. Funct. Anal. \textbf{271} (2016), 1150--1176.
+\bibitem{ProdanSchulzBaldes} E.~Prodan and H.~Schulz-Baldes, \emph{Bulk and boundary invariants for complex topological insulators: from $K$-theory to physics}, Springer, 2016.
+\bibitem{SchnyderRyuFurusakiLudwig} A.~P. Schnyder, S.~Ryu, A.~Furusaki and A.~W.~W. Ludwig, \emph{Classification of topological insulators and superconductors in three spatial dimensions}, Phys. Rev. B \textbf{78} (2008), 195125.
+\bibitem{SchulzBaldesZ2} H.~Schulz-Baldes, \emph{$\Z_2$ indices and factorization properties of odd symmetric Fredholm operators}, Doc. Math. \textbf{20} (2015), 1481--1500.
+\bibitem{Stoiber} T.~Stoiber, \emph{A spectral localizer approach to strong topological invariants in the mobility gap regime}, arXiv:2410.22214, 2024.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\small\setlength{\LTpre}{2pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule Symbol & Meaning & Section & Definition\\ \midrule
+\endfirsthead
+\toprule Symbol & Meaning & Section & Definition\\ \midrule
+\endhead
+\bottomrule
+\endfoot
+$d$, $N$ & dimension of the lattice; dimension of the fibre & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[def:operators]{page~\pageref*{def:operators}}\\\addlinespace[3pt]
+$\jb x$, $B(x,r)$ & $1+\abs x$; open Euclidean ball & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[def:operators]{page~\pageref*{def:operators}}\\\addlinespace[3pt]
+$A(x,y)$, $A\delta_x$, $\chi_X$ & matrix element; block column at $x$; multiplication by the indicator of $X$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[def:operators]{page~\pageref*{def:operators}}\\\addlinespace[3pt]
+Hamiltonian, $C_k$, $K$ & short-range self-adjoint operator, its decay constants, common norm bound & \hyperref[sec:operators]{Section~\ref*{sec:operators}} & \hyperref[eq:short]{page~\pageref*{eq:short}}\\\addlinespace[3pt]
+$\sigma$, $\Theta$, $\Xi$, $J$ & symmetry class; time reversal, particle--hole, chiral symmetry & \hyperref[sec:operators]{Section~\ref*{sec:operators}} & \hyperref[def:classes]{page~\pageref*{def:classes}}\\\addlinespace[3pt]
+$H_1$, $H_2$, $H_I$, $H_i$ & the two bulk Hamiltonians and the interface Hamiltonian & \hyperref[sec:operators]{Section~\ref*{sec:operators}} & \hyperref[def:G]{page~\pageref*{def:G}}\\\addlinespace[3pt]
+$\Omega_i$, $\alpha$, $c_n$ & regions of agreement, exponent of the balls, their centres & \hyperref[sec:operators]{Section~\ref*{sec:operators}} & \hyperref[def:G]{page~\pageref*{def:G}}\\\addlinespace[3pt]
+$\Omega_i^\circ$, $Z$ & interiors of the regions; interface zone & \hyperref[sec:operators]{Section~\ref*{sec:operators}} & \hyperref[def:zone]{page~\pageref*{def:zone}}\\\addlinespace[3pt]
+$E$, $F(H)$ & Fermi energy; spectral projection of $H$ below $E$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[def:contour]{page~\pageref*{def:contour}}\\\addlinespace[3pt]
+$G(z)$, $\Gamma$ & resolvent $(z-H)^{-1}$; contour through $E$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[def:contour]{page~\pageref*{def:contour}}\\\addlinespace[3pt]
+$s$, $w$, $\Phi_x$ & fractional exponent, weight, deterministic fractional moment & \hyperref[sec:gap]{Section~\ref*{sec:gap}} & \hyperref[eq:Phi]{page~\pageref*{eq:Phi}}\\\addlinespace[3pt]
+(R), (L), (S) & the conditions of the mobility gap at $E$ & \hyperref[sec:gap]{Section~\ref*{sec:gap}} & \hyperref[def:RL]{page~\pageref*{def:RL}}\\\addlinespace[3pt]
+$\rho$, $I_\rho$ & half-width in (L); $[E-2\rho,E+2\rho]$ & \hyperref[sec:gap]{Section~\ref*{sec:gap}} & \hyperref[def:RL]{page~\pageref*{def:RL}}\\\addlinespace[3pt]
+$\nu$, $\kappa$ & weight exponent of the bulk bounds; H\"older exponent in (S) & \hyperref[sec:gap]{Section~\ref*{sec:gap}} & \hyperref[def:RL]{page~\pageref*{def:RL}}\\\addlinespace[3pt]
+$\gamma_j$, $n_d$, $u_c$, $c$ & Clifford generators and their dimension, unit vector from the centre $c$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[def:dirac]{page~\pageref*{def:dirac}}\\\addlinespace[3pt]
+$P_c$, $G_c$, $M_c$, $g(u)$ & Dirac projection (odd $d$), Dirac phase (even $d$), either of them, phase matrix & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[def:dirac]{page~\pageref*{def:dirac}}\\\addlinespace[3pt]
+$A(H)$, $U$, $\sgn H$ & Fermi object paired with the Dirac operator; chiral block; $1-2F(H)$ & \hyperref[sec:pairings]{Section~\ref*{sec:pairings}} & \hyperref[def:AH]{page~\pageref*{def:AH}}\\\addlinespace[3pt]
+$T_c(H)$, $P$, $V$ & pairing operator $PVP+1-P$ and its projection and unitary & \hyperref[sec:pairings]{Section~\ref*{sec:pairings}} & \hyperref[eq:T]{page~\pageref*{eq:T}}\\\addlinespace[3pt]
+$\Inv_c(H)$, $\Ind$ & strong invariant; Fredholm index & \hyperref[sec:pairings]{Section~\ref*{sec:pairings}} & \hyperref[def:Inv]{page~\pageref*{def:Inv}}\\\addlinespace[3pt]
+$j$ & index of a real class in the periodic table & \hyperref[sec:pairings]{Section~\ref*{sec:pairings}} & \hyperref[tab:types]{page~\pageref*{tab:types}}\\\addlinespace[3pt]
+$\nu'$, $m$, $m_0(\nu')$ & weight and decay exponents for $F(H_I)$; threshold for $m$ & \hyperref[sec:results]{Section~\ref*{sec:results}} & \hyperref[eq:m0]{page~\pageref*{eq:m0}}\\\addlinespace[3pt]
+$h^{(1)}$, $h^{(2)}$, $h^{(I)}$, $\PP$, $\EE$ & random families, probability and expectation & \hyperref[sec:results]{Section~\ref*{sec:results}} & \hyperref[cor:random]{page~\pageref*{cor:random}}\\\addlinespace[3pt]
+$D$, $L$, $R$ & difference $H_I-H_i$; $\jb x$; radius $\jb x^\alpha/2$ & \hyperref[sec:fermi]{Section~\ref*{sec:fermi}} & \hyperref[lem:fermi]{page~\pageref*{lem:fermi}}\\\addlinespace[3pt]
+$\tau$, $\Gamma_\tau$, $f_\tau$, $k_\tau$ & cut-off height, cut contour, approximate projection, its error majorant & \hyperref[sec:fermi]{Section~\ref*{sec:fermi}} & \hyperref[eq:ktau]{page~\pageref*{eq:ktau}}\\\addlinespace[3pt]
+$Y_x$ & integral of $\norm{DG(z)\delta_x}$ over $\Gamma$ & \hyperref[sec:fermi]{Section~\ref*{sec:fermi}} & \hyperref[eq:ftau]{page~\pageref*{eq:ftau}}\\\addlinespace[3pt]
+$g$ (cut-off) & smooth function equal to $1$ near $E$ & \hyperref[sec:fermi]{Section~\ref*{sec:fermi}} & \hyperref[lem:fermi]{page~\pageref*{lem:fermi}}\\\addlinespace[3pt]
+$\beta$ & decay exponent $\alpha/(4(d+1))$ of the error term & \hyperref[sec:pairing]{Section~\ref*{sec:pairing}} & \hyperref[lem:decay]{page~\pageref*{lem:decay}}\\\addlinespace[3pt]
+$E_c$, $n_A$ & $\chi_{\{x>c\}}$ for $d=1$; dimension of the fibre on which $A$ acts & \hyperref[sec:centre]{Section~\ref*{sec:centre}} & \hyperref[lem:anti]{page~\pageref*{lem:anti}}\\\addlinespace[3pt]
+$Q$ & off-diagonal part $(1-P)VP$ of the unitary & \hyperref[sec:comm]{Section~\ref*{sec:comm}} & \hyperref[lem:comm]{page~\pageref*{lem:comm}}\\\addlinespace[3pt]
+$\mathcal W$, $b$ & low spectral subspace of $T_c^*T_c$; the operator $Q^*Q$ on it & \hyperref[sec:low]{Section~\ref*{sec:low}} & \hyperref[lem:low]{page~\pageref*{lem:low}}\\\addlinespace[3pt]
+$S$, $S_1$, $r$ & pairing operators of $H_I$ and $H_i$ at $c_n$; radius $\jb c^\alpha/16$ & \hyperref[sec:compare]{Section~\ref*{sec:compare}} & \hyperref[lem:SS1]{page~\pageref*{lem:SS1}}\\\addlinespace[3pt]
+$\varepsilon$, $\ell$, $h$, $t$, $n(S)$ & error bound, number of low eigenvalues, margin, level, counting function & \hyperref[sec:compare]{Section~\ref*{sec:compare}} & \hyperref[eq:eps]{page~\pageref*{eq:eps}}\\
+\addlinespace[3pt]
+$\dist$, $\ran$, $\rank$ & distance to a set; range and rank of an operator & \hyperref[sec:pairing]{Section~\ref*{sec:pairing}} & \hyperref[def:ran]{page~\pageref*{def:ran}}\\
+\end{longtable}}
+\end{document}
